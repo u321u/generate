@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Local Lead Machine - Bulk Flyer Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@400;600;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b;--card:#141418;--ink:#fff;--muted:#a1a1aa;--pink:#ff4fa3;--gold:#f5c451;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent} body{margin:0;background:radial-gradient(circle at top,#2b1021,#09090b 38%,#050505);color:var(--ink);font-family:Inter,system-ui,sans-serif;padding-bottom:120px} .wrap{max-width:1120px;margin:0 auto;padding:18px}.hero{padding:20px 0}.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,79,163,.13);border:1px solid rgba(255,79,163,.35);padding:8px 12px;border-radius:999px;color:#ffd6e9;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.hero h1{font-size:clamp(34px,9vw,76px);line-height:.9;margin:16px 0 10px;letter-spacing:-.06em}.hero p{color:var(--muted);line-height:1.5;margin:0;font-size:15px}.grid{display:grid;grid-template-columns:390px 1fr;gap:18px}.panel{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:26px;padding:16px;box-shadow:0 30px 80px rgba(0,0,0,.35)}label{font-size:12px;color:#d4d4d8;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin:14px 0 7px;display:block}input,textarea,select{width:100%;border:1px solid var(--line);background:#0d0d11;color:white;border-radius:15px;padding:14px;font-size:16px;outline:none}textarea{min-height:86px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.buttons{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg,transparent,#050505 20%);padding:18px;z-index:20}.bar{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:none;border-radius:18px;padding:16px 12px;font-weight:950;font-size:15px;color:white;background:linear-gradient(135deg,var(--pink),#7c3aed);box-shadow:0 10px 30px rgba(255,79,163,.25)}.btn.secondary{background:#222229;border:1px solid var(--line);box-shadow:none}.btn:active{transform:scale(.98)}.previewArea{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;align-content:start}.flyerCard{background:#111;border:1px solid var(--line);border-radius:18px;padding:10px}.flyerCard canvas{width:100%;border-radius:12px;background:white;display:block}.flyerActions{display:flex;gap:7px;margin-top:8px}.mini{flex:1;border:0;border-radius:12px;background:#24242b;color:white;padding:10px;font-size:12px;font-weight:800}.hint{font-size:12px;color:var(--muted);line-height:1.45;margin:10px 0}.pillbox{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pill{background:#1e1e24;border:1px solid var(--line);padding:8px 10px;border-radius:999px;font-size:12px;color:#e4e4e7}.counter{font-size:13px;color:#d4d4d8;margin:12px 0 0}.logoPreview{height:62px;display:flex;align-items:center;gap:10px;color:#aaa;font-size:12px}.logoPreview img{max-height:58px;max-width:120px;border-radius:10px}.toggle{display:flex;align-items:center;gap:8px;margin-top:8px;color:#d4d4d8;font-size:13px}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center}.status{font-size:12px;color:#a7f3d0;font-weight:700}.empty{border:1px dashed rgba(255,255,255,.18);border-radius:22px;padding:28px;text-align:center;color:#a1a1aa;min-height:260px;display:grid;place-items:center}.smalltitle{font-weight:900;color:white;margin-bottom:8px}.footerNote{color:#71717a;font-size:11px;margin-top:12px;line-height:1.4}
+@media(max-width:850px){.wrap{padding:14px}.grid{grid-template-columns:1fr}.panel{border-radius:22px}.previewArea{grid-template-columns:1fr 1fr}.bar{grid-template-columns:1fr}.hero h1{font-size:42px}.buttons{padding:12px}.btn{padding:15px}.row{grid-template-columns:1fr 1fr}}@media(max-width:430px){.previewArea{grid-template-columns:1fr}.row{grid-template-columns:1fr}.hero p{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <span class="badge">Bulk Ad Creator</span>
+    <h1>Local Lead Machine</h1>
+    <p>Create 10, 25, 50, or 100 unique mobile flyers at once for Facebook Marketplace, Craigslist, Nextdoor, and local service ads.</p>
+  </section>
+  <div class="grid">
+    <aside class="panel">
+      <div class="topline"><div class="smalltitle">Business Setup</div><div class="status" id="status">Ready</div></div>
+      <label>Business Name</label><input id="biz" value="Scout Goat" />
+      <label>Phone</label><input id="phone" value="(251) 289-0478" />
+      <label>Website / Handle</label><input id="site" value="scoutgoatservices.com" />
+      <label>Service Type</label><select id="service"><option>Junk Removal</option><option>Mattress Disposal</option><option>Pressure Washing</option><option>Moving Help</option><option>Delivery</option><option>Valet Trash</option><option>Cleanouts</option><option>Website Design</option><option>Custom Local Service</option></select>
+      <label>Offer / Price</label><input id="offer" value="$99 Mattress Disposal Special" />
+      <label>City Rotation</label><textarea id="cities">Mobile, AL
+Daphne, AL
+Fairhope, AL
+Spanish Fort, AL
+Gulf Shores, AL
+Pensacola, FL</textarea>
+      <label>Extra Services</label><textarea id="extras">Same-day available
+We beat written quotes
+Text photos for a fast quote
+Payment plans available</textarea>
+      <label>Logo Upload</label><input id="logo" type="file" accept="image/*" />
+      <div class="logoPreview" id="logoPreview">No logo uploaded yet</div>
+      <label>Background Photos Upload</label><input id="bgs" type="file" accept="image/*" multiple />
+      <div class="hint">Use junk piles, pressure washing, trucks, houses, before/after photos, or field images. The app will crop and mix them automatically.</div>
+      <label>Style</label><select id="style"><option value="mix">Auto Mix All Styles</option><option value="luxury">Luxury Black/Pink</option><option value="contractor">Blue Collar Bold</option><option value="cheap">Cheap Fast Local</option><option value="clean">Clean White Premium</option><option value="urgent">Urgency / Same Day</option></select>
+      <div class="row"><div><label>Flyer Count</label><select id="count"><option>10</option><option>25</option><option>50</option><option selected>100</option></select></div><div><label>Size</label><select id="size"><option value="1080x1080">Square</option><option value="1080x1350">4:5 Feed</option><option value="1080x1920">Story</option></select></div></div>
+      <label>Ad Copy Mode</label><select id="copyMode"><option value="marketplace">Facebook Marketplace</option><option value="premium">Premium Brand</option><option value="urgent">Urgency</option><option value="spanish">Spanish Mix</option></select>
+      <div class="toggle"><input type="checkbox" id="safe" checked style="width:auto"> <span>Marketplace variation mode</span></div>
+      <div class="pillbox"><span class="pill">PNG export</span><span class="pill">Mobile-first</span><span class="pill">100 at once</span><span class="pill">Unique layouts</span></div>
+      <div class="footerNote">Tip: on iPhone, generate 10–25 first. 100 works better if you download them in smaller batches.</div>
+    </aside>
+    <main class="panel">
+      <div class="topline"><div><div class="smalltitle">Generated Flyers</div><div class="counter" id="counter">0 flyers created</div></div><button class="mini" onclick="clearFlyers()">Clear</button></div>
+      <div class="previewArea" id="preview"><div class="empty"><div><b>No flyers yet.</b><br><br>Tap Generate at the bottom.</div></div></div>
+    </main>
+  </div>
+</div>
+<div class="buttons"><div class="bar"><button class="btn" onclick="generateFlyers()">Generate Flyers</button><button class="btn secondary" onclick="downloadAll()">Download All PNGs</button></div></div>
+<script>
+const $=id=>document.getElementById(id);let flyers=[],logoImg=null,bgImgs=[];
+const rand=a=>a[Math.floor(Math.random()*a.length)], clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const palettes={luxury:[['#08080a','#ff4fa3','#ffffff','#f5c451'],['#111111','#f0b6d2','#ffffff','#c8a24c']],contractor:[['#111827','#f97316','#ffffff','#fde68a'],['#0f172a','#22c55e','#ffffff','#eab308']],cheap:[['#ef4444','#fde047','#111111','#ffffff'],['#16a34a','#ffffff','#052e16','#fef3c7']],clean:[['#f8fafc','#ff4fa3','#111827','#e5e7eb'],['#ffffff','#111827','#ff4fa3','#f3f4f6']],urgent:[['#dc2626','#ffffff','#111111','#facc15'],['#030712','#ef4444','#ffffff','#facc15']]};
+const headlines=['FAST LOCAL SERVICE','SAME DAY AVAILABLE','TEXT FOR A FAST QUOTE','LOCAL CREW READY','WE CAN HELP TODAY','BOOK YOUR SPOT','LIMITED OPENINGS','LOW PRICE SPECIAL','QUICK CLEANUP HELP','GET IT GONE FAST','NO STRESS SERVICE','CLEAN SPACE TODAY'];
+const ctas=['TEXT PHOTOS NOW','CALL OR TEXT TODAY','GET A FAST QUOTE','SEND PICS FOR PRICE','BOOK YOUR CLEANUP','ASK ABOUT TODAY'];
+const spanish=['Servicio rápido','Manda fotos para precio','Disponible hoy','Llama o manda texto'];
+logo.onchange=e=>loadOne(e.target.files[0],img=>{logoImg=img;logoPreview.innerHTML='';logoPreview.appendChild(img.cloneNode())});
+bgs.onchange=e=>{bgImgs=[];[...e.target.files].forEach(f=>loadOne(f,img=>bgImgs.push(img)));status.textContent=e.target.files.length+' backgrounds loaded'};
+function loadOne(file,cb){if(!file)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>cb(i);i.src=r.result};r.readAsDataURL(file)}
+function lines(id){return $(id).value.split('\n').map(x=>x.trim()).filter(Boolean)}
+function wrap(ctx,text,x,y,max,wlh){let words=text.split(' '),line='';for(let n=0;n<words.length;n++){let test=line+words[n]+' ';if(ctx.measureText(test).width>max&&n>0){ctx.fillText(line,x,y);line=words[n]+' ';y+=wlh}else line=test}ctx.fillText(line,x,y);return y+wlh}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function drawCover(ctx,img,w,h,alpha=1){if(!img)return;ctx.save();ctx.globalAlpha=alpha;let s=Math.max(w/img.width,h/img.height),nw=img.width*s,nh=img.height*s;ctx.drawImage(img,(w-nw)/2,(h-nh)/2,nw,nh);ctx.restore()}
+function generateFlyers(){status.textContent='Generating...';setTimeout(()=>{clearFlyers(false);let n=+$('count').value,[w,h]=$('size').value.split('x').map(Number);for(let i=0;i<n;i++){let c=document.createElement('canvas');c.width=w;c.height=h;drawFlyer(c,i);addCard(c,i)}counter.textContent=flyers.length+' flyers created';status.textContent='Done';},50)}
+function styleChoice(){let s=$('style').value;if(s==='mix')s=rand(Object.keys(palettes));return s}
+function drawFlyer(canvas,i){let ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;let s=styleChoice(),pal=rand(palettes[s]),bg=pal[0],accent=pal[1],text=pal[2],soft=pal[3];let city=rand(lines('cities'))||'Your City';let extra=lines('extras');let headline=$('copyMode').value==='spanish'?rand(spanish):rand(headlines);let service=$('service').value,offer=$('offer').value,biz=$('biz').value,phone=$('phone').value,site=$('site').value;ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);let bgImg=rand(bgImgs);if(bgImg){drawCover(ctx,bgImg,w,h,.36);ctx.fillStyle='rgba(0,0,0,.52)';ctx.fillRect(0,0,w,h)}
+let safe=$('safe').checked,shift=safe?Math.random()*34-17:0;ctx.save();ctx.translate(shift,0);
+if(s==='clean'){ctx.fillStyle='rgba(255,255,255,.88)';roundRect(ctx,w*.05,h*.05,w*.9,h*.9,42);ctx.fill();text='#111827'}
+ctx.fillStyle=accent;roundRect(ctx,w*.07,h*.055,w*.48,h*.055,999);ctx.fill();ctx.fillStyle=text;ctx.font=`900 ${Math.round(w*.027)}px Inter`;ctx.textAlign='center';ctx.fillText(city.toUpperCase(),w*.31,h*.092);
+if(logoImg){let lw=w*.18,lh=lw*(logoImg.height/logoImg.width);ctx.drawImage(logoImg,w*.74,h*.055,lw,lh)} else {ctx.fillStyle=text;ctx.font=`900 ${Math.round(w*.04)}px Inter`;ctx.textAlign='right';ctx.fillText(biz.toUpperCase(),w*.93,h*.1)}
+ctx.textAlign='left';ctx.fillStyle=text;ctx.font=`900 ${Math.round(w*.118)}px ${rand(['Anton','Bebas Neue','Inter'])}`;let y=h*.23;y=wrap(ctx,headline,w*.07,y,w*.82,Math.round(w*.105));ctx.fillStyle=accent;ctx.font=`900 ${Math.round(w*.067)}px Inter`;y=wrap(ctx,offer,w*.07,y+10,w*.82,Math.round(w*.075));ctx.fillStyle=text;ctx.font=`900 ${Math.round(w*.083)}px Inter`;y=wrap(ctx,service.toUpperCase(),w*.07,y+8,w*.82,Math.round(w*.088));
+let boxY=clamp(y+20,h*.52,h*.64);ctx.fillStyle=s==='clean'?'rgba(17,24,39,.06)':'rgba(255,255,255,.1)';roundRect(ctx,w*.07,boxY,w*.86,h*.19,28);ctx.fill();ctx.fillStyle=text;ctx.font=`800 ${Math.round(w*.032)}px Inter`;let ey=boxY+Math.round(w*.055);for(let k=0;k<Math.min(4,extra.length);k++){ctx.fillText('✓ '+extra[(i+k)%extra.length],w*.11,ey);ey+=Math.round(w*.049)}
+ctx.fillStyle=soft;roundRect(ctx,w*.07,h*.79,w*.86,h*.105,26);ctx.fill();ctx.fillStyle=s==='cheap'||s==='urgent'?'#111111':(s==='clean'?'#111827':'#09090b');ctx.font=`950 ${Math.round(w*.056)}px Inter`;ctx.textAlign='center';ctx.fillText(rand(ctas),w*.5,h*.833);ctx.font=`900 ${Math.round(w*.052)}px Inter`;ctx.fillText(phone,w*.5,h*.879);
+ctx.fillStyle=text;ctx.globalAlpha=.85;ctx.font=`700 ${Math.round(w*.026)}px Inter`;ctx.fillText(site,w*.5,h*.94);ctx.globalAlpha=1;
+for(let d=0;d<6;d++){ctx.fillStyle=accent;ctx.globalAlpha=.08;ctx.beginPath();ctx.arc(Math.random()*w,Math.random()*h,w*(.035+Math.random()*.08),0,Math.PI*2);ctx.fill()}ctx.restore();canvas.dataset.name=`flyer_${String(i+1).padStart(3,'0')}.png`}
+function addCard(canvas,i){if(flyers.length===0)preview.innerHTML='';flyers.push(canvas);let card=document.createElement('div');card.className='flyerCard';card.appendChild(canvas);let actions=document.createElement('div');actions.className='flyerActions';let b=document.createElement('button');b.className='mini';b.textContent='Download';b.onclick=()=>downloadCanvas(canvas);actions.appendChild(b);card.appendChild(actions);preview.appendChild(card)}
+function downloadCanvas(c){let a=document.createElement('a');a.download=c.dataset.name||'flyer.png';a.href=c.toDataURL('image/png');a.click()}
+function downloadAll(){if(!flyers.length){status.textContent='Generate first';return}status.textContent='Downloading...';let delay=0;flyers.forEach((c,i)=>{setTimeout(()=>downloadCanvas(c),delay);delay+=220});setTimeout(()=>status.textContent='Done',delay+300)}
+function clearFlyers(update=true){flyers=[];preview.innerHTML='<div class="empty"><div><b>No flyers yet.</b><br><br>Tap Generate at the bottom.</div></div>';if(update)counter.textContent='0 flyers created'}
+</script>
+</body>
+</html>
